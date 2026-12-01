@@ -28,7 +28,7 @@ export default function PackageModal({ pkg, whatsappNumber, onClose }: PackageMo
         onClose();
         return;
       }
-      // Keep keyboard focus inside the dialog
+
       if (e.key === "Tab" && dialogRef.current) {
         const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
           'a[href], button:not([disabled])'

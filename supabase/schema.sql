@@ -94,8 +94,6 @@ ALTER TABLE fasilitas ENABLE ROW LEVEL SECURITY;
 ALTER TABLE foto_layanan ENABLE ROW LEVEL SECURITY;
 ALTER TABLE testimoni ENABLE ROW LEVEL SECURITY;
 
--- Sinkronkan counter ID otomatis. Versi schema lama memasukkan baris dengan ID manual,
--- sehingga counter tertinggal dan INSERT berikutnya bentrok ("duplicate key ... _pkey").
 SELECT setval(pg_get_serial_sequence('admin', 'id_admin'), COALESCE((SELECT MAX(id_admin) FROM admin), 1), (SELECT COUNT(*) > 0 FROM admin));
 SELECT setval(pg_get_serial_sequence('kategori', 'id_kategori'), COALESCE((SELECT MAX(id_kategori) FROM kategori), 1), (SELECT COUNT(*) > 0 FROM kategori));
 SELECT setval(pg_get_serial_sequence('profil_perusahaan', 'id_profil'), COALESCE((SELECT MAX(id_profil) FROM profil_perusahaan), 1), (SELECT COUNT(*) > 0 FROM profil_perusahaan));
