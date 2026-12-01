@@ -1,11 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  Headset,
-  HeartHandshake,
-  Layers,
   MapPinned,
   ShieldCheck,
-  Route,
   Smile,
 } from "lucide-react";
 
@@ -35,24 +31,19 @@ export const heroHighlights: { icon: LucideIcon; title: string; text: string }[]
   { icon: MapPinned, title: "Destinasi Pilihan", text: "Rute teruji & aman" },
 ];
 
-export const whyChooseUs: { icon: LucideIcon; title: string; text: string }[] = [
+export const whyChooseUs: { number: string; title: string; text: string }[] = [
   {
-    icon: HeartHandshake,
+    number: "01",
     title: "Pelayanan Terbaik",
     text: "Tim ramah dan responsif mendampingi Anda dari konsultasi hingga kembali ke rumah dengan selamat.",
   },
   {
-    icon: Layers,
+    number: "02",
     title: "Pilihan Layanan Lengkap",
     text: "Paket wisata, sewa armada, outbound, hingga wisata religi tersedia dalam satu pintu.",
   },
   {
-    icon: Route,
-    title: "Perjalanan Terukur",
-    text: "Itinerari jelas, jadwal tepat waktu, dan rincian biaya transparan tanpa kejutan di tengah jalan.",
-  },
-  {
-    icon: Headset,
+    number: "03",
     title: "Mudah Menghubungi Kami",
     text: "Konsultasi cepat via WhatsApp setiap hari. Tanpa registrasi akun yang berbelit.",
   },

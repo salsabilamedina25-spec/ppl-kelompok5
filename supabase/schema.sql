@@ -120,6 +120,3 @@ SELECT setval(pg_get_serial_sequence('profil_perusahaan', 'id_profil'), COALESCE
 GRANT USAGE ON SCHEMA public TO service_role;
 GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
 GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
-
--- Data awal (kategori, profil, layanan, testimoni) ada di supabase/seed.sql.
--- Akun admin dibuat lewat: npm run create-admin -- <username> <password> "<nama>"
