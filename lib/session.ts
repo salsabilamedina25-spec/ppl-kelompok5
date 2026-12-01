@@ -1,5 +1,3 @@
-// Token sesi bertanda tangan HMAC-SHA256. Memakai Web Crypto agar bisa dipakai
-// di route handler (Node) maupun middleware (Edge).
 
 export const ADMIN_COOKIE_NAME = "astour_admin_session";
 export const SESSION_MAX_AGE_SECONDS = 24 * 60 * 60;

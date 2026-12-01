@@ -1,6 +1,4 @@
 import type { Kategori, Layanan } from "./types";
-
-/** Bentuk ringkas layanan untuk kartu & modal di beranda. Seluruhnya berasal dari tabel layanan. */
 export interface TourPackage {
   id: string;
   slug: string;

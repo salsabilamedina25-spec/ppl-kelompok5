@@ -1,12 +1,4 @@
--- =======================================================
--- AS.TOUR TRAVEL - Data awal (seed)
--- Jalankan SETELAH schema.sql dan SETELAH akun admin dibuat:
---   npm run create-admin -- <username> <password> "<nama admin>"
--- Aman dijalankan berulang: data yang sudah ada tidak ditimpa/digandakan.
--- Semua data ini bisa diubah lewat panel admin.
--- =======================================================
 
--- Kategori
 INSERT INTO kategori (nama_kategori, slug) VALUES
 ('Penyewaan Armada', 'penyewaan-armada'),
 ('Paket Wisata', 'paket-wisata'),
@@ -14,12 +6,10 @@ INSERT INTO kategori (nama_kategori, slug) VALUES
 ('Wisata Religi', 'wisata-religi')
 ON CONFLICT (slug) DO NOTHING;
 
--- Profil perusahaan (hanya dibuat jika belum ada)
 INSERT INTO profil_perusahaan (id_admin, nama_perusahaan, deskripsi_profil, alamat, kontak_whatsapp, email)
 SELECT (SELECT MIN(id_admin) FROM admin), 'AS.TOUR TRAVEL', 'AS.Tour Travel adalah mitra terpercaya perjalanan Anda yang berpusat di Jawa Timur. Didirikan dengan dedikasi tinggi oleh Al-Djaat Siyah Maghrib bersama tim profesional, kami menghadirkan pengalaman berwisata yang aman, nyaman, dan berkesan dengan armada modern serta kru berpengalaman.', 'Jl. Veteran No. 45, Kebomas, Gresik - Jawa Timur 61122', '6281232167707', 'info@astourtravel.id'
 WHERE NOT EXISTS (SELECT 1 FROM profil_perusahaan);
 
--- Layanan
 INSERT INTO layanan (id_kategori, id_admin, nama_layanan, slug, deskripsi, tujuan, durasi, itinerary, harga, is_active)
 VALUES ((SELECT id_kategori FROM kategori WHERE slug = 'wisata-religi'), (SELECT MIN(id_admin) FROM admin), 'Wisata Ziarah Wali 5 (Jawa Timur)', 'wisata-ziarah-wali-5', 'Paket Wisata Religi Ziarah Wali 5 di Jawa Timur bersama AS.TOUR TRAVEL. Ziarah ke makam para waliyullah: Sunan Ampel (Surabaya), Syekh Maulana Ishaq (Lamongan), Syekh Asmorokondi (Tuban), Sunan Drajat (Lamongan), dan Sunan Bonang (Tuban).
 
@@ -131,7 +121,6 @@ Hari 2: Jeep Lava Tour Gunung Merapi (Bunker Kaliadem, Museum Sisa Hartaku). Wis
 Hari 3: Wisata Keraton Yogyakarta & Tamansari Water Castle. Makan siang Gudeg Yu Djum, perjalanan pulang ke Jawa Timur.', 1100000, true)
 ON CONFLICT (slug) DO NOTHING;
 
--- Fasilitas
 INSERT INTO fasilitas (id_layanan, nama_fasilitas, tipe)
 SELECT l.id_layanan, v.nama, v.tipe FROM (VALUES
 ('wisata-ziarah-wali-5', 'Armada (Elf JetBus / Bis Medium) + BBM + Driver + Kernet', 'include'),
@@ -234,7 +223,6 @@ SELECT l.id_layanan, v.nama, v.tipe FROM (VALUES
 JOIN layanan l ON l.slug = v.slug
 WHERE NOT EXISTS (SELECT 1 FROM fasilitas f WHERE f.id_layanan = l.id_layanan AND f.nama_fasilitas = v.nama);
 
--- Foto layanan
 INSERT INTO foto_layanan (id_layanan, file_foto, is_primary)
 SELECT l.id_layanan, v.url, v.is_primary FROM (VALUES
 ('wisata-ziarah-wali-5', 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1200&q=80', true),
@@ -255,7 +243,6 @@ SELECT l.id_layanan, v.url, v.is_primary FROM (VALUES
 JOIN layanan l ON l.slug = v.slug
 WHERE NOT EXISTS (SELECT 1 FROM foto_layanan f WHERE f.id_layanan = l.id_layanan AND f.file_foto = v.url);
 
--- Testimoni
 INSERT INTO testimoni (id_layanan, id_admin, nama_pelanggan, nama_layanan, ulasan, rating, is_published)
 SELECT (SELECT id_layanan FROM layanan WHERE slug = v.slug), (SELECT MIN(id_admin) FROM admin), v.nama, v.layanan, v.ulasan, v.rating, v.pub FROM (VALUES
 ('paket-wisata-eksotika-bromo-sunrise', 'Rudi Hartono, S.T.', 'Paket Wisata Eksotika Bromo Sunrise', 'Pelayanan AS.Tour luar biasa memuaskan! Paket Bromo Sunrise terkoordinasi sangat rapi, driver jeep tepat waktu dan tour leader-nya sangat sigap membantu foto-foto keluarga kami. Sukses terus untuk AS.Tour Travel!', 5, true),

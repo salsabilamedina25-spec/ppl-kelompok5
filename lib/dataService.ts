@@ -8,8 +8,6 @@ import {
   Testimoni,
 } from "./types";
 
-/** Semua data dibaca/ditulis langsung ke Supabase. Tidak ada data cadangan di memori. */
-
 const LAYANAN_SELECT = "*, kategori:id_kategori(*), fasilitas(*), foto:foto_layanan(*)";
 
 function fail(context: string, error: { message: string }): never {
@@ -26,10 +24,6 @@ function normalizeLayanan(row: Layanan): Layanan {
     ),
   };
 }
-
-// ---------------------------------------------------------------------------
-// Profil Perusahaan
-// ---------------------------------------------------------------------------
 
 export async function getProfilPerusahaan(): Promise<ProfilPerusahaan> {
   const { data, error } = await getSupabase()
@@ -72,9 +66,6 @@ export async function updateProfilPerusahaan(
   return data as ProfilPerusahaan;
 }
 
-// ---------------------------------------------------------------------------
-// Kategori
-// ---------------------------------------------------------------------------
 
 export async function getKategoriList(): Promise<Kategori[]> {
   const { data, error } = await getSupabase()
@@ -86,9 +77,6 @@ export async function getKategoriList(): Promise<Kategori[]> {
   return (data ?? []) as Kategori[];
 }
 
-// ---------------------------------------------------------------------------
-// Layanan
-// ---------------------------------------------------------------------------
 
 export async function getLayananList(options?: {
   kategoriSlug?: string;
@@ -279,10 +267,6 @@ export async function deleteLayanan(id: number): Promise<boolean> {
   if (error) fail("Gagal menghapus layanan", error);
   return (data ?? []).length > 0;
 }
-
-// ---------------------------------------------------------------------------
-// Testimoni
-// ---------------------------------------------------------------------------
 
 export interface TestimoniInput {
   id_layanan?: number | null;

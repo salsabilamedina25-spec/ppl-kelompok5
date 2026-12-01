@@ -1,10 +1,4 @@
--- =======================================================
--- AS.TOUR TRAVEL (v2.0) - Supabase / PostgreSQL Schema DDL
--- Disusun untuk: AS.Tour Travel (Pimpinan: Al-Djaat Siyah Maghrib)
--- Tim Pengembang: UN(FOUR)TUNATELY (Sistem Informasi UISI)
--- =======================================================
 
--- 1. Tabel Admin
 CREATE TABLE IF NOT EXISTS admin (
     id_admin SERIAL PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
@@ -14,14 +8,12 @@ CREATE TABLE IF NOT EXISTS admin (
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- 2. Tabel Kategori
 CREATE TABLE IF NOT EXISTS kategori (
     id_kategori SERIAL PRIMARY KEY,
     nama_kategori VARCHAR(100) NOT NULL,
     slug VARCHAR(100) NOT NULL UNIQUE
 );
 
--- 3. Tabel Profil Perusahaan
 CREATE TABLE IF NOT EXISTS profil_perusahaan (
     id_profil SERIAL PRIMARY KEY,
     id_admin INT NOT NULL,
@@ -34,7 +26,6 @@ CREATE TABLE IF NOT EXISTS profil_perusahaan (
     CONSTRAINT fk_profil_admin FOREIGN KEY (id_admin) REFERENCES admin(id_admin) ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
--- 4. Tabel Layanan
 CREATE TABLE IF NOT EXISTS layanan (
     id_layanan SERIAL PRIMARY KEY,
     id_kategori INT NOT NULL,
@@ -53,7 +44,6 @@ CREATE TABLE IF NOT EXISTS layanan (
     CONSTRAINT fk_layanan_admin FOREIGN KEY (id_admin) REFERENCES admin(id_admin) ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
--- 5. Tabel Fasilitas
 CREATE TABLE IF NOT EXISTS fasilitas (
     id_fasilitas SERIAL PRIMARY KEY,
     id_layanan INT NOT NULL,
@@ -62,7 +52,6 @@ CREATE TABLE IF NOT EXISTS fasilitas (
     CONSTRAINT fk_fasilitas_layanan FOREIGN KEY (id_layanan) REFERENCES layanan(id_layanan) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
--- 6. Tabel Foto Layanan
 CREATE TABLE IF NOT EXISTS foto_layanan (
     id_foto SERIAL PRIMARY KEY,
     id_layanan INT NOT NULL,
@@ -71,7 +60,6 @@ CREATE TABLE IF NOT EXISTS foto_layanan (
     CONSTRAINT fk_foto_layanan FOREIGN KEY (id_layanan) REFERENCES layanan(id_layanan) ON DELETE CASCADE ON UPDATE CASCADE
 );
 
--- 7. Tabel Testimoni
 CREATE TABLE IF NOT EXISTS testimoni (
     id_testimoni SERIAL PRIMARY KEY,
     id_layanan INT NULL,
@@ -86,10 +74,8 @@ CREATE TABLE IF NOT EXISTS testimoni (
     CONSTRAINT fk_testimoni_admin FOREIGN KEY (id_admin) REFERENCES admin(id_admin) ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
--- Untuk database yang sudah dibuat dengan versi schema sebelumnya
 ALTER TABLE testimoni ADD COLUMN IF NOT EXISTS nama_layanan VARCHAR(150) NULL;
 
--- Indeks Pencarian & Kinerja Kueri
 CREATE INDEX IF NOT EXISTS idx_layanan_kategori ON layanan(id_kategori);
 CREATE INDEX IF NOT EXISTS idx_layanan_slug ON layanan(slug);
 CREATE INDEX IF NOT EXISTS idx_kategori_slug ON kategori(slug);
@@ -114,9 +100,6 @@ SELECT setval(pg_get_serial_sequence('admin', 'id_admin'), COALESCE((SELECT MAX(
 SELECT setval(pg_get_serial_sequence('kategori', 'id_kategori'), COALESCE((SELECT MAX(id_kategori) FROM kategori), 1), (SELECT COUNT(*) > 0 FROM kategori));
 SELECT setval(pg_get_serial_sequence('profil_perusahaan', 'id_profil'), COALESCE((SELECT MAX(id_profil) FROM profil_perusahaan), 1), (SELECT COUNT(*) > 0 FROM profil_perusahaan));
 
--- Hak akses untuk server (service role). Project Supabase baru tidak lagi memberi
--- hak otomatis ke tabel yang dibuat lewat SQL Editor. anon/authenticated sengaja
--- TIDAK diberi akses.
 GRANT USAGE ON SCHEMA public TO service_role;
 GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
 GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
